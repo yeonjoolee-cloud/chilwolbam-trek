@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27년 1월 칠월밤트레킹 기획</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--line:#e8e7e3;--fg:#2f3437;--muted:#8a8f93;--blue:#2f6fb3;--blue-bg:#eaf2fb;--yellow:#b07d10;--yellow-bg:#fbf3db;--red:#c4423a;--red-bg:#fbecea;--purple:#7a4fb0;--green:#2f8a57}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans KR",-apple-system,"Malgun Gothic",sans-serif;font-size:15px;line-height:1.6;word-break:keep-all}
+.wrap{max-width:1120px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left)) 120px}
+h1{font-size:26px;margin:0 0 12px;letter-spacing:-.02em}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.fact b{display:block;font-size:15px}.fact span{color:var(--muted);font-size:12.5px}
+.fact.hl{background:var(--yellow-bg);border-color:transparent}
+.titlehero{height:440px;border-radius:14px;margin-bottom:16px;background:#2f74d0 url(title.webp) center 64%/cover no-repeat}
+.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.logos figure{margin:0}.logos img{display:block;width:100%;aspect-ratio:1.6;object-fit:contain;background:#000;border-radius:10px}
+.logos img[src="title.webp"]{object-fit:cover}
+.logos.four{grid-template-columns:repeat(4,1fr)}@media(max-width:860px){.logos.four{grid-template-columns:1fr 1fr}}
+.photos img{aspect-ratio:3/4;object-fit:cover!important;background:#ddd}
+.logos figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.7}.logos figcaption b{color:var(--fg);margin-right:6px}.logos a{color:var(--blue)}
+@media(max-width:860px){.logos{grid-template-columns:1fr}}
+@media(max-width:860px){.titlehero{height:240px;background-size:auto 230%}}
+.alert{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;background:var(--red-bg);border:1px solid #f0c9c5;border-left:5px solid var(--red);border-radius:10px;padding:12px 16px;margin-bottom:12px}
+.alert b{color:var(--red);font-size:16px}.alert span{font-weight:700;font-size:15.5px}.alert small{flex-basis:100%;color:#7d4a46;font-size:12.5px}
+.topnav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:16px}
+.topnav .navlabel{font-size:12.5px;color:var(--muted);margin-right:2px}
+.topnav a{color:var(--blue);text-decoration:none;font-size:13.5px;font-weight:500;padding:5px 11px;border-radius:999px;background:var(--blue-bg);border:1px solid #cfe0f3}
+.topnav a::after{content:" ↓";font-size:11px;opacity:.7}
+.topnav a:hover{background:#dbe9f8;border-color:var(--blue)}
+.topnav .sp{flex:1}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:12.5px}
+.online{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--muted);margin-right:6px}.online i{font-style:normal;background:#e6f3ea;color:var(--green);border-radius:999px;padding:2px 8px;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:#bbb}.dot.on{background:var(--green)}
+.namebar{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--muted)}
+.namebar input{border:1px solid var(--line);border-radius:6px;padding:3px 8px;font:inherit;font-size:13px;width:96px;background:#fff}
+.stack{display:grid;gap:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.two,.three{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.card.gray{background:#f1f1ef}.card.blue{background:var(--blue-bg);border-color:transparent}.card.yellow{background:var(--yellow-bg);border-color:transparent}.card.red{background:var(--red-bg);border-color:transparent}
+.card h2{font-size:16px;margin:0 0 8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.card h2 small{font-size:12px;color:var(--muted);font-weight:400}
+.blue h2,.t-blue{color:var(--blue)}.yellow h2{color:var(--yellow)}.red h2{color:var(--red)}.t-purple{color:var(--purple)}
+.hint{color:var(--muted);font-size:12.5px;margin:0 0 8px}
+.lines div{margin:3px 0}.lines b{margin-right:6px}.lines span{color:var(--muted)}
+.strike{text-decoration:line-through;color:var(--red)}
+ul.check{list-style:none;margin:0;padding:0}
+ul.check li{display:grid;grid-template-columns:22px 1fr auto;gap:6px;align-items:start;padding:6px 0;border-bottom:1px dashed rgba(0,0,0,.07)}
+ul.check li:last-child{border-bottom:0}
+ul.check input[type=checkbox]{width:16px;height:16px;margin-top:4px;accent-color:var(--blue);cursor:pointer}
+.item-text.done{color:var(--muted);text-decoration:line-through}
+.detail{display:block;width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;font:inherit;font-size:13.5px;line-height:1.5;color:var(--blue);padding:2px 0;margin-top:2px;resize:none;overflow:hidden}
+.detail:focus{outline:none;border-bottom-color:var(--blue)}
+.detail::placeholder{color:#b9bcbf}
+.memo-btn{border:0;background:none;color:#b3b7bb;font:inherit;font-size:12px;cursor:pointer;padding:0 0 0 6px;opacity:0}
+li:hover .memo-btn,.memo-btn:focus{opacity:1}
+@media(hover:none){.memo-btn{opacity:1}}
+.memo-btn:hover{color:var(--blue)}
+.side{display:flex;gap:4px;align-items:center}
+.who{color:var(--muted);font-size:11.5px;white-space:nowrap}
+.del{border:0;background:none;color:#cfcfcf;cursor:pointer;font-size:13px;padding:0 2px;visibility:hidden}
+li:hover .del,.del[data-armed="1"]{visibility:visible}.del:hover{color:var(--red)}
+@media(hover:none){.del{visibility:visible}}
+.add{display:flex;gap:6px;margin-top:10px}
+.add input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:14px;background:#fff}
+button.btn{border:0;border-radius:8px;background:var(--fg);color:#fff;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.req ul{list-style:none;margin:0;padding:0}
+.req li{display:grid;grid-template-columns:1fr auto;gap:6px;padding:5px 0;border-bottom:1px dashed rgba(0,0,0,.08);font-size:14px}
+.req li span.meta{color:var(--muted);font-size:11.5px;margin-left:6px}
+.req .add{margin-top:6px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--fg);color:#fff;padding:9px 14px;border-radius:8px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}.toast.on{opacity:1}
+
+.resolve{display:flex;gap:6px;margin-top:6px}
+.resolve{align-items:flex-start}.resolve .res-in{resize:none;overflow:hidden;line-height:1.5}
+.resolve .res-in{flex:1;min-width:0;border:1px solid var(--blue);border-radius:8px;padding:6px 9px;font:inherit;font-size:13.5px;background:#fff}
+.resolve button{border:0;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.resolve .ok{background:var(--blue);color:#fff}.resolve .no{background:#e9e9e6;color:var(--fg)}
+.done-box{margin-top:14px;background:rgba(255,255,255,.75);border:1px solid rgba(0,0,0,.07);border-radius:10px;padding:12px 14px}
+.done-box:empty{display:none}
+#done{background:#eef6f0;border-color:transparent;padding:14px 16px}#done:not(:has(.done-box:not(:empty))){display:none}
+#done .done-box{margin-top:0;background:transparent;border:0;padding:0}#done .done-box+.done-box:not(:empty){margin-top:12px}
+#done dl{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+@media(max-width:860px){#done dl{grid-template-columns:1fr}}
+.done-box h3{font-size:13.5px;margin:0 0 4px;color:var(--green)}
+.done-box dl{margin:0}
+.done-box .row{display:grid;grid-template-columns:96px 1fr;gap:4px 12px;padding:9px 0;border-top:1px solid rgba(0,0,0,.07)}
+.done-box dt{font-weight:600;font-size:14px}
+.done-box dd{margin:0;min-width:0;font-size:14px}
+.done-box .res div{margin:1px 0}
+.done-box .res div+div{color:#555}
+.done-box .meta{color:var(--muted);font-size:11.5px;margin-top:3px;display:flex;gap:10px;align-items:center}
+.undo{border:0;background:none;color:#b3b7bb;font:inherit;font-size:12px;cursor:pointer;padding:0}.undo:hover{color:var(--red)}
+
+@media(max-width:860px){
+  ul.check li{grid-template-columns:22px 1fr auto}
+  ul.check li .who:empty{display:none}
+  .req li{grid-template-columns:1fr}
+  .req li .del{justify-self:start}
+  .done-box .row{grid-template-columns:1fr;gap:2px}
+}
+
+.gate{position:fixed;inset:0;z-index:20;background:rgba(247,247,245,.97);display:flex;align-items:center;justify-content:center;padding:16px}
+.gate[hidden]{display:none}
+.gate .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 22px;max-width:380px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.08)}
+.gate h2{margin:0 0 4px;font-size:19px}.gate p{margin:0 0 16px;color:var(--muted);font-size:13.5px}
+.gate .names{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gate .names button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px;font:inherit;font-size:15px;cursor:pointer}
+.gate .names button:hover{border-color:var(--fg)}
+.gate .other{display:flex;gap:6px;margin-top:10px}
+.gate .other input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit;font-size:14px}
+.me{font-size:13px;color:var(--fg)}.me b{font-weight:700}
+.me button{border:0;background:none;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;text-decoration:underline;padding:0 0 0 4px}
+
+.totop{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));z-index:8;border:0;border-radius:999px;background:var(--fg);color:#fff;padding:10px 14px;font:inherit;font-size:13.5px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.on{opacity:1;pointer-events:auto}
+
+.coursegrid{display:grid;grid-template-columns:1fr 1.2fr;gap:16px;align-items:start}
+@media(max-width:860px){.coursegrid{grid-template-columns:1fr}}
+#map{height:360px;border-radius:10px;border:1px solid var(--line);z-index:0}
+.legend{font-size:12.5px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin:0 4px 0 10px}
+.mpin{background:#fff;border:2px solid var(--fg);border-radius:999px;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.gate .pin{margin-top:14px;display:none}
+.gate .pin.on{display:block}
+.gate .pin label{display:block;font-size:14px;margin-bottom:6px}
+.gate .pin input{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:20px;letter-spacing:.5em;text-align:center}
+.gate .pin .row{display:flex;gap:6px;margin-top:8px}
+.gate .pin .row button{flex:1}
+.gate .err{color:var(--red);font-size:12.5px;min-height:18px;margin-top:6px}
+.gate .back{border:0;background:none;color:var(--muted);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="titlehero" role="img" aria-label="칠월밤 시작의 길, 고성"></div>
+  <h1>27년 1월 칠월밤트레킹 기획</h1>
+  <div class="topnav">
+    <span class="navlabel">바로가기</span><a href="#req">요청</a><a href="#done">정해진 것</a><a href="#decide">정해야 할 것</a><a href="#todo">해야 할 일</a><a href="#course">코스</a><a href="#scout">답사</a><a href="#mission">미션</a><a href="#team">기획팀</a><a href="#logo">로고</a><a href="#log">기록</a>
+    <span class="sp"></span>
+    <span class="online" id="online" title="지금 이 기획판을 열어 둔 사람"></span>
+    <span class="me" id="meBox"></span>
+    <span class="live"><i class="dot" id="dot"></i><span id="liveText">연결 중</span></span>
+  </div>
+
+  <div class="stack">
+    <div class="card blue req" id="req">
+      <h2>추가·수정 요청 <small>추가할 것, 고칠 것 자유롭게. 많으면 막 나열해도 돼요. 모아서 반영합니다</small></h2>
+      <ul id="reqList"></ul>
+      <div class="add"><input id="reqInput" placeholder="예: 군산 제외하자"><button class="btn" id="reqAdd">추가</button></div>
+    </div>
+
+    <div class="card green" id="done">
+      <div class="done-box" id="decideDone"></div>
+      <div class="done-box" id="todoDone"></div>
+    </div>
+
+    <div class="two">
+      <div class="card yellow" id="decide">
+        <h2>정해야 할 것 <small>체크하면 어떻게 정했는지 적어 주세요</small></h2>
+        <ul class="check" id="decideList"></ul>
+        <div class="add"><input id="decideInput" placeholder="정해야 할 것 추가"><button class="btn" data-add="decide">추가</button></div>
+      </div>
+      <div class="card" id="todo">
+        <h2>해야 할 일 <small>끝내면 체크하고 결과를 적어 주세요</small></h2>
+        <ul class="check" id="todoList"></ul>
+        <div class="add"><input id="todoInput" placeholder="해야 할 일 추가"><button class="btn" data-add="todo">추가</button></div>
+      </div>
+    </div>
+
+    <div class="card gray" id="course">
+      <h2 class="t-blue">코스 <small>해파랑길 46~49코스 · 세부 길은 2차 답사 뒤</small></h2>
+      <div class="coursegrid">
+        <div class="lines">
+          <div><b>전날</b><span>1/22(금) 저녁 미리 와서 야영 가능</span></div>
+          <div><b>1일차</b><span>약 22.5km</span></div>
+          <div><b>1일차 선택</b><span>둘 중 하나: 송지호 죽도(유료) +2km / 왕곡마을(무료) +약 1.7km</span></div>
+          <div><b>2일차</b><span>약 11.5km</span></div>
+          <div><b>1/25</b><span>희망자만 추가 트레킹</span></div>
+          <img src="course_map.webp" alt="코스 안내 지도: 화진포 시작, 삼포해수욕장 야영장, 장사항 바다숲 공원 종점" style="display:block;width:100%;border-radius:10px;margin-top:10px">
+        </div>
+        <div>
+          <div id="map"></div>
+          <div class="legend"><i style="background:#2f6fb3"></i>1일차<i style="background:#c4423a"></i>2일차 · [+] 선택 코스 · [밥] 토박이 · 선과 위치는 대략</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="card gray" id="flow">
+        <h2>운영</h2>
+        <div class="lines">
+          <div><b>모집 채널</b><span>인스타그램</span></div>
+          <div><b>외부 인원</b><span>초대 가능 (동물원 정기 벙)</span></div>
+          <div><b>보험</b><span>가입 안 함</span></div>
+                  </div>
+      </div>
+      <div class="card" id="team">
+        <h2>기획팀</h2>
+        <div class="lines">
+          <div><b>이서준</b><span>대장 · 잡일 전체, 외부협조</span></div>
+          <div><b>김동훈</b><span>요리 & 식당, 코스점검</span></div>
+          <div><b>남진호</b><span>외부협조, 현장 리딩</span></div>
+          <div><b>유상엽</b><span>미감 통일, 일정 피드백</span></div>
+          <div><b>이연주</b><span>현장 리딩, 코스점검</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card gray" id="log"><details><summary style="cursor:pointer;font-size:16px;font-weight:700">기록 <small style="font-size:12px;color:var(--muted);font-weight:400">눌러서 펼치기</small></summary><div class="lines" id="logList" style="margin-top:8px;max-height:320px;overflow:auto"></div></details></div>
+
+    <div class="card" id="scout">
+      <h2>1차 답사 · 삼포해수욕장 야영장</h2>
+      <div class="logos photos">
+        <figure><img src="scout_night.webp" alt="야영장 앞 밤바다"><figcaption><b>밤 바닷가</b> 야영장 앞 해변</figcaption></figure>
+        <figure><img src="scout_sunrise.webp" alt="야영장 앞 일출"><figcaption><b>일출</b> 아침 바다</figcaption></figure>
+        <figure><img src="scout_store.webp" alt="근처 매점 캠핑 연료 진열대"><figcaption><b>근처 매점 가격</b> 숯 3,500원 · 이소가스(450g) 6,000원 · 부탄가스 2,900원 · 자동토치 12,000원</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="card" id="mission">
+      <h2>사진 미션 <small>참가자에게 장소는 알려 주지 않고, 같은 자세로 찍어 오기</small></h2>
+      <div class="logos photos four">
+        <figure><img src="mission_1.webp" alt="사진 미션 1"><figcaption><b>미션 1</b></figcaption></figure>
+        <figure><img src="mission_2.webp" alt="사진 미션 2"><figcaption><b>미션 2</b></figcaption></figure>
+        <figure><img src="mission_3.webp" alt="사진 미션 3"><figcaption><b>미션 3</b></figcaption></figure>
+        <figure><img src="mission_4.webp" alt="사진 미션 4"><figcaption><b>미션 4</b></figcaption></figure>
+      </div>
+    </div>
+
+    <div class="card" id="logo">
+      <h2>로고·굿즈 <small>흰 글씨 로고 · 자수패치 스케치</small></h2>
+      <div class="logos four">
+        <figure><img src="logo_sub_black.png" alt="칠월밤 시작의 길, 고성 로고"><figcaption><b>기본 + 부제</b> 칠월밤 · 시작의 길, 고성<br><a href="logo_sub_black.png" download>검은 배경 PNG</a> · <a href="logo_sub_white.png" download>투명 배경 PNG</a></figcaption></figure>
+        <figure><img src="logo_black.png" alt="칠월밤 로고"><figcaption><b>기본</b> 칠월밤<br><a href="logo_black.png" download>검은 배경 PNG</a> · <a href="logo_white.png" download>투명 배경 PNG</a></figcaption></figure>
+        <figure><img src="title.webp" alt="칠월밤 시작의 길, 고성 화진포 사진 타이틀"><figcaption><b>사진 타이틀</b> 화진포 사진 위 로고<br><a href="title.webp" download>사진 판 내려받기</a></figcaption></figure>
+        <figure><img src="patch_sketch.webp" alt="자수패치 러프 스케치" style="background:#fff;object-fit:contain"><figcaption><b>자수패치 스케치</b> 러프, 확정 아님</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="gate" id="gate" hidden>
+  <div class="box">
+    <h2>누구세요?</h2>
+    <p>이름을 고르면 체크·메모·요청에 이름이 남아요. 다음부터는 자동으로 들어와요.</p>
+    <div class="names" id="gateNames"></div>
+    <div class="other" id="gatePick"><input id="gateOther" placeholder="목록에 없으면 이름 입력" maxlength="10"><button class="btn" id="gateGo">다음</button></div>
+    <div class="pin" id="pinBox">
+      <label id="pinLabel"></label>
+      <input id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off">
+      <div class="err" id="pinErr"></div>
+      <div class="row"><button class="btn" id="pinOk">확인</button></div>
+      <p style="margin:10px 0 0"><button class="back" id="pinBack">다른 이름 고르기</button> · 비밀번호를 잊으면 연주에게 말해 주세요</p>
+    </div>
+  </div>
+</div>
+<button class="totop" id="toTop" aria-label="맨 위로">↑ 맨 위로</button>
+<div class="toast" id="toast"></div>
+
+<script>
+const SB_URL = 'https://bwwcttwnqwulakpwizpi.supabase.co';
+const SB_KEY = 'sb_publishable_trhAu4XiMxj_w9yhTbWqZg_qq_F6FsL';
+const ROW = 'trek2701';
+const sb = window.supabase.createClient(SB_URL, SB_KEY);
+
+const SEED = {
+  decide: ['장소 확정','사전답사 날짜','날짜 확정 (2박 3일 여부)','야영장, 식당','참가비','모집 인원 (15~30명 중)','모집 일정 (공지·마감)','신청 방법 (스마트스토어, 구글폼 등)','환불 규정','집결 장소·시간','교통 (카풀, 대절, 대중교통)','참가비에 포함할 것 (식사, 굿즈 등)','개인 준비물 안내 (야영 장비 포함)','우천·기상 악화 시 기준','촬영·SNS 활용 동의','참가자 단톡방'],
+  todo: ['장소 확정 (고성 해파랑, 고성 DMZ, 군산 중)','1/23~24 날짜 확정 (2박 3일 여부 포함)','사전답사 날짜 정하기','야영장 알아보기, 예약','지역 음식 식당 알아보기','모집 인원, 참가비 확정','모집 공지 글과 이미지 만들기','신청 접수 방법 정하기 (폼, 입금 확인)','교통 정하기 (버스 대절 또는 대중교통 집결)','행사 물품 운반 계획','비상 연락망','참가자 최종 안내 발송'],
+  log: [['11/11','기획판 개설'],['11/12','1/23~24 후보, 15~30명, 장소 후보 3곳, 제주 제외'],['11/12','역할 분담 제안, 보험 안 함, 인스타 모집'],['11/12','쿼카캠 시즌4 운영 기준을 안전 항목에 참고로 추가'],['11/12','11/19(목) 저녁 운영진 사전 모임'],['11/12','실시간 기획판 사이트로 이전']]
+};
+const uid = () => Math.random().toString(36).slice(2,9);
+function seedState(){
+  return {
+    decide: SEED.decide.map(t => ({id:uid(), text:t, done:false, detail:'', by:''})),
+    todo: SEED.todo.map(t => ({id:uid(), text:t, done:false, detail:'', by:''})),
+    requests: [],
+    log: SEED.log.map(([d,t]) => ({date:d, text:t}))
+  };
+}
+let S = null; let openMemo = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TEAM = ['이서준','김동훈','남진호','유상엽','이연주'];
+let ME = ''; try{ ME = localStorage.getItem('trek-name') || ''; }catch(e){}
+function me(){ return ME; }
+function setMe(n){ ME = (n||'').trim(); if(!ME) return; try{ localStorage.setItem('trek-name', ME); }catch(e){} $('gate').hidden = true; showMe(); toast(ME + ' 님으로 들어왔어요'); }
+function showMe(){ setTimeout(trackMe,0);  $('meBox').innerHTML = ME ? '<b>' + esc(ME) + '</b><button id="meChange">바꾸기</button>' : '<button id="meChange">이름 고르기</button>'; }
+function openGate(){ $('gateNames').innerHTML = TEAM.map(n => '<button data-name="' + esc(n) + '">' + esc(n) + '</button>').join(''); $('gate').hidden = false; }
+const AUTH_ROW = ROW + '_auth';
+let pinFor = '', pinMode = '';   // 'set' 또는 'check'
+async function sha(t){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2,'0')).join(''); }
+async function getAuth(){ const { data, error } = await sb.from('votes').select('data').eq('id', AUTH_ROW).maybeSingle(); if(error) throw error; return (data && data.data) || {}; }
+async function askPin(name){
+  name = (name||'').trim(); if(!name) return;
+  pinFor = name; $('pinErr').textContent = ''; $('pinIn').value = '';
+  let auth; try{ auth = await getAuth(); }catch(e){ $('pinErr').textContent = '연결이 안 돼요. 잠시 뒤 다시 해 주세요'; return; }
+  pinMode = auth[name] ? 'check' : 'set';
+  $('pinLabel').textContent = pinMode === 'set' ? name + ' 님, 비밀번호 4자리를 정해 주세요 (다른 기기에서 들어올 때 써요)' : name + ' 님 비밀번호 4자리';
+  $('gateNames').style.display = 'none'; $('gatePick').style.display = 'none'; $('pinBox').classList.add('on'); $('pinIn').focus();
+}
+async function submitPin(){
+  const v = $('pinIn').value.trim();
+  if(!/^[0-9]{4}$/.test(v)){ $('pinErr').textContent = '숫자 4자리로 넣어 주세요'; return; }
+  const h = await sha('trek2701|' + pinFor + '|' + v);
+  try{
+    const auth = await getAuth();
+    if(pinMode === 'check' || auth[pinFor]){
+      if(auth[pinFor] !== h){ $('pinErr').textContent = '비밀번호가 달라요'; $('pinIn').value=''; return; }
+    } else {
+      auth[pinFor] = h;
+      const r = await sb.from('votes').upsert({ id: AUTH_ROW, data: auth }, { onConflict: 'id' }); if(r.error) throw r.error;
+    }
+  }catch(e){ $('pinErr').textContent = '연결이 안 돼요. 잠시 뒤 다시 해 주세요'; return; }
+  try{ localStorage.setItem('trek-pin-h', h); }catch(e){}
+  resetGate(); setMe(pinFor);
+}
+function resetGate(){ $('pinBox').classList.remove('on'); $('gateNames').style.display = ''; $('gatePick').style.display = ''; }
+document.addEventListener('click', e => { const t = e.target;
+  if(t.dataset && t.dataset.name){ askPin(t.dataset.name); }
+  if(t.id === 'gateGo'){ askPin($('gateOther').value); }
+  if(t.id === 'pinOk'){ submitPin(); }
+  if(t.id === 'pinBack'){ resetGate(); }
+  if(t.id === 'meChange'){ resetGate(); openGate(); } });
+$('gateOther').addEventListener('keydown', e => { if(e.key === 'Enter') askPin($('gateOther').value); });
+$('pinIn').addEventListener('keydown', e => { if(e.key === 'Enter') submitPin(); });
+$('pinIn').addEventListener('input', e => { if(/^[0-9]{4}$/.test(e.target.value)) submitPin(); });
+showMe(); if(!ME) openGate();
+// 저장된 이름이라도 서버 비밀번호가 없거나 바뀌었으면(초기화) 다시 묻는다
+(async () => { if(!ME) return; try{ const auth = await getAuth(); let lh=''; try{ lh = localStorage.getItem('trek-pin-h') || ''; }catch(e){}
+  if(!auth[ME] || auth[ME] !== lh){ const n = ME; ME=''; try{ localStorage.removeItem('trek-name'); localStorage.removeItem('trek-pin-h'); }catch(e){} showMe(); openGate(); askPin(n); } }catch(e){} })();
+let toastT; function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),1800); }
+function setLive(ok, txt){ $('dot').classList.toggle('on', ok); $('dot').title = txt; $('liveText').textContent = ok ? '' : txt; }
+
+const DONE_TITLE = {decide:'정해진 것', todo:'끝난 일'};
+const ASK = {decide:'어떻게 정했나요? (예: 군산으로 확정)', todo:'결과를 적어 주세요 (예: ○○캠핑장 예약 완료)'};
+let pending = null;   // 결과 입력 중인 항목 id
+function renderList(key){
+  const ul = $(key+'List'); const focused = document.activeElement;
+  const keepId = focused && focused.dataset && focused.dataset.id;
+  const keepCls = focused && focused.classList ? (focused.classList.contains('detail') ? 'detail' : (focused.classList.contains('res-in') ? 'res-in' : '')) : '';
+  const keepVal = focused && focused.value;
+  const open = S[key].filter(it => !it.done && it.id!=='moved01');
+  ul.innerHTML = open.map(it => `
+    <li>
+      <input type="checkbox" data-k="${key}" data-id="${it.id}" ${pending===it.id?'checked':''} aria-label="${esc(it.text)} 완료">
+      <div><div class="item-text">${esc(it.text)}${ (it.detail || openMemo===it.id || pending===it.id) ? '' : ` <button class="memo-btn" data-memo="${it.id}">+ 메모</button>` }</div>
+        ${ (it.detail || openMemo===it.id) && pending!==it.id ? `<textarea class="detail" rows="1" data-k="${key}" data-id="${it.id}" placeholder="진행 중 메모 적고 엔터 (줄바꿈은 Shift+엔터)">${esc(it.detail)}</textarea>` : '' }
+        ${ pending===it.id ? `<div class="resolve"><textarea class="res-in" rows="1" data-k="${key}" data-id="${it.id}" placeholder="${ASK[key]}">${esc(it.detail)}</textarea><button class="ok" data-ok="${key}" data-id="${it.id}">완료</button><button class="no" data-cancel="1">취소</button></div>` : '' }
+      </div>
+      <div class="side"><span class="who">${esc(it.by||'')}</span><button class="del" data-k="${key}" data-id="${it.id}" title="삭제" aria-label="삭제">✕</button></div>
+    </li>`).join('') || '<li style="grid-template-columns:1fr"><span class="hint" style="margin:0">남은 항목 없음</span></li>';
+  const done = S[key].filter(it => it.done && it.id!=='moved01');
+  $(key+'Done').innerHTML = done.length ? `<h3>✓ ${DONE_TITLE[key]} ${done.length}</h3><dl>` + done.map(it => `
+      <div class="row"><dt>${esc(it.text.replace(/\s*\([^)]*\)\s*$/,'').replace(/ 확정$/,''))}</dt>
+        <dd><div class="res">${(it.result||it.detail||'').split('\n').filter(x=>x.trim()).map(x=>'<div>'+esc(x).replace(/(https?:\/\/[^\s)<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')+'</div>').join('')}</div>
+        <div class="meta"><span>${esc(it.by||'')}${it.at?' · '+esc(it.at):''}</span><button class="undo" data-undo="${key}" data-id="${it.id}">되돌리기</button></div></dd></div>`).join('') + '</dl>' : '';
+  if(keepId && keepCls){ const el = ul.querySelector('.'+keepCls+'[data-id="'+keepId+'"]'); if(el){ if(keepCls==='res-in' && typeof keepVal==='string') el.value = keepVal; el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
+}
+function renderReq(){
+  $('reqList').innerHTML = S.requests.length ? S.requests.map(r => `<li><div>${esc(r.text)}<span class="meta">${esc(r.by||'익명')} · ${esc(r.at)}${r.applied?' · 반영됨':''}</span></div><button class="del" data-req="${r.id}" aria-label="삭제">✕</button></li>`).join('') : '';
+}
+function renderLog(){ $('logList').innerHTML = S.log.map(l => `<div><b>${esc(l.date)}</b><span>${esc(l.text)}</span></div>`).join(''); }
+function fit(el){ el.style.height='auto'; el.style.height=el.scrollHeight+'px'; }
+function render(){ if(!S) return; renderList('decide'); renderList('todo'); renderReq(); renderLog(); document.querySelectorAll('textarea.detail,textarea.res-in').forEach(fit); }
+document.addEventListener('input', e => { if(e.target.matches && e.target.matches('textarea.detail,textarea.res-in')) fit(e.target); });
+window.addEventListener('resize', () => document.querySelectorAll('textarea.detail,textarea.res-in').forEach(fit));
+
+async function load(){
+  const { data, error } = await sb.from('votes').select('data').eq('id', ROW).maybeSingle();
+  if(error){ if(!S){ S = seedState(); render(); } setLive(false, '저장소 연결 안 됨, 지금 수정은 저장되지 않아요'); return false; }
+  if(!data){ S = seedState(); await sb.from('votes').upsert({ id: ROW, data: S }, { onConflict: 'id' }); }
+  else S = data.data;
+  render(); setLive(true, '실시간 연결됨'); return true;
+}
+// 변경은 항상 최신본을 다시 읽은 뒤 적용해 다른 사람 수정이 덮이지 않게 한다
+async function mutate(fn, msg){
+  if(!ME){ openGate(); toast('이름을 먼저 골라 주세요'); return; }
+  const { data, error } = await sb.from('votes').select('data').eq('id', ROW).maybeSingle();
+  if(error){ toast('저장 실패, 다시 시도해 주세요'); return; }
+  const cur = data ? data.data : seedState();
+  fn(cur);
+  const r = await sb.from('votes').upsert({ id: ROW, data: cur }, { onConflict: 'id' });
+  if(r.error){ toast('저장 실패, 다시 시도해 주세요'); return; }
+  S = cur; render(); if(msg) toast(msg);
+}
+
+function resolveItem(k, id){
+  const inp = document.querySelector('.res-in[data-id="'+id+'"]'); const v = inp ? inp.value.trim() : '';
+  if(!v){ toast(k==='decide' ? '어떻게 정했는지 적어야 완료돼요' : '결과를 적어야 완료돼요'); if(inp) inp.focus(); return; }
+  const who = me(); const d = new Date(); const md = (d.getMonth()+1)+'/'+d.getDate();
+  pending = null;
+  mutate(c => { const it=c[k].find(x=>x.id===id); if(!it) return;
+    it.done = true; it.result = v; it.by = who; it.at = now();
+    c.log = c.log || []; c.log.push({date: md, text: (k==='decide'?'[정함] ':'[완료] ') + it.text + ' → ' + v + (who?' ('+who+')':'')});
+  }, k==='decide' ? '정해진 것으로 옮겼어요' : '끝난 일로 옮겼어요');
+}
+document.addEventListener('keydown', e => { if(e.key==='Enter' && !e.shiftKey && !e.isComposing && e.target.classList && e.target.classList.contains('res-in')){ e.preventDefault(); resolveItem(e.target.dataset.k, e.target.dataset.id); } if(e.key==='Escape' && pending){ pending=null; render(); } });
+function now(){ const d=new Date(); return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+
+document.addEventListener('change', e => {
+  const t = e.target;
+  if(t.type==='checkbox' && t.dataset.k){ const id=t.dataset.id;
+    pending = t.checked ? id : null; openMemo = null; render();
+    const el = document.querySelector('.res-in[data-id="'+id+'"]'); if(el) el.focus(); return; }
+  if(t.classList.contains('detail')){ const k=t.dataset.k, id=t.dataset.id, v=t.value.trim();
+    openMemo = null; mutate(c => { const it=c[k].find(x=>x.id===id); if(it){ it.detail=v; it.by=me(); } }, '저장했어요'); }
+});
+document.addEventListener('keydown', e => { if(e.key==='Enter' && !e.shiftKey && !e.isComposing && e.target.classList.contains('detail')){ e.preventDefault(); e.target.blur(); } });
+document.addEventListener('click', e => {
+  const t = e.target;
+  if(t.dataset.ok){ resolveItem(t.dataset.ok, t.dataset.id); return; }
+  if(t.dataset.cancel){ pending = null; render(); return; }
+  if(t.dataset.undo){ const k=t.dataset.undo, id=t.dataset.id;
+    if(!t.dataset.armed){ t.dataset.armed='1'; t.textContent='정말 되돌릴까요?'; setTimeout(()=>{ t.dataset.armed=''; t.textContent='되돌리기'; },2500); return; }
+    mutate(c => { const it=c[k].find(x=>x.id===id); if(it){ it.done=false; c.log=c.log||[]; c.log.push({date:(new Date().getMonth()+1)+'/'+new Date().getDate(), text:'[되돌림] '+it.text+' ('+me()+')'}); } }, '되돌렸어요'); return; }
+  if(t.dataset.memo){ openMemo = t.dataset.memo; render(); const el = document.querySelector('.detail[data-id="' + openMemo + '"]'); if(el) el.focus(); return; }
+  if(t.dataset.add){ const k=t.dataset.add, inp=$(k+'Input'), v=inp.value.trim(); if(!v) return; inp.value='';
+    mutate(c => c[k].push({id:uid(), text:v, done:false, detail:'', by:me()}), '추가했어요'); }
+  if(t.classList.contains('del') && t.dataset.k){ const k=t.dataset.k, id=t.dataset.id;
+    if(!t.dataset.armed){ t.dataset.armed='1'; t.textContent='삭제?'; setTimeout(()=>{ t.dataset.armed=''; t.textContent='✕'; },2500); return; }
+    mutate(c => { const it=c[k].find(x=>x.id===id); c[k]=c[k].filter(x=>x.id!==id); if(it){ c.log=c.log||[]; c.log.push({date:(new Date().getMonth()+1)+'/'+new Date().getDate(), text:'[삭제] '+it.text+' ('+me()+')'}); } }, '삭제했어요'); }
+  if(t.dataset.req){ const id=t.dataset.req;
+    if(!t.dataset.armed){ t.dataset.armed='1'; t.textContent='삭제?'; setTimeout(()=>{ t.dataset.armed=''; t.textContent='✕'; },2500); return; }
+    mutate(c => { const r=c.requests.find(x=>x.id===id); c.requests=c.requests.filter(x=>x.id!==id); if(r){ c.log=c.log||[]; c.log.push({date:(new Date().getMonth()+1)+'/'+new Date().getDate(), text:'[요청 삭제] '+r.text+' ('+me()+')'}); } }, '삭제했어요'); }
+  if(t.id==='reqAdd') addReq();
+});
+$('reqInput').addEventListener('keydown', e => { if(e.key==='Enter') addReq(); });
+['decide','todo'].forEach(k => $(k+'Input').addEventListener('keydown', e => { if(e.key==='Enter') document.querySelector('[data-add="'+k+'"]').click(); }));
+function addReq(){ const v=$('reqInput').value.trim(); if(!v) return; $('reqInput').value='';
+  mutate(c => c.requests.push({id:uid(), text:v, by:me(), at:now(), applied:false}), '요청 남겼어요'); }
+
+// 실시간: 다른 사람이 바꾸면 바로 반영(실시간 채널) + 10초마다 한 번 더 확인
+// 지금 접속한 사람 표시 (Supabase presence)
+const presKey = Math.random().toString(36).slice(2);
+const pres = sb.channel('trek2701-online',{config:{presence:{key:presKey}}});
+function renderOnline(){
+  const st = pres.presenceState(); const names = {};
+  Object.values(st).forEach(arr => arr.forEach(m => { const n = m.name || '이름 미선택'; names[n] = (names[n]||0)+1; }));
+  const list = Object.keys(names); const el = $('online'); if(!el) return;
+  const total = list.reduce((t,n)=>t+names[n],0); el.innerHTML = list.length ? '접속자 ' + total + '명 ' + list.map(n => '<i>' + esc(n) + (names[n]>1?' '+names[n]:'') + '</i>').join('') : '';
+}
+let presReady = false;
+function trackMe(){ if(presReady) pres.track({name: ME || ''}).catch(()=>{}); }
+pres.on('presence',{event:'sync'},renderOnline).subscribe(st => { if(st==='SUBSCRIBED'){ presReady = true; trackMe(); } });
+sb.channel('trek2701').on('postgres_changes', { event:'*', schema:'public', table:'votes', filter:'id=eq.'+ROW }, payload => {
+  if(payload.new && payload.new.data){ S = payload.new.data; render(); }
+}).subscribe(st => { if(st==='SUBSCRIBED') setLive(true,'실시간 연결됨'); });
+setInterval(async () => { if(document.hidden) return; const a=document.activeElement; if(pending || (a && a.classList && (a.classList.contains('detail') || a.classList.contains('res-in')))) return; await load(); }, 10000);
+const toTop=document.getElementById('toTop');
+window.addEventListener('scroll',()=>toTop.classList.toggle('on',scrollY>400),{passive:true});
+toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+load();
+
+// 코스 지도 (12/14 화진포 → 삼포해수욕장 야영장)
+(function(){
+  if(!window.L || !document.getElementById('map')) return;
+  const G = {"d1":[[38.47823,128.43689],[38.47374,128.43791],[38.47308,128.44137],[38.47008,128.44473],[38.47054,128.44703],[38.46836,128.44891],[38.46518,128.4477],[38.46283,128.45084],[38.46175,128.44944],[38.45672,128.45287],[38.44645,128.45087],[38.44614,128.45213],[38.43994,128.45437],[38.43623,128.45417],[38.43306,128.45562],[38.42356,128.46258],[38.42127,128.46272],[38.41501,128.46686],[38.4053,128.46729],[38.40489,128.46841],[38.40146,128.46885],[38.3977,128.47351],[38.39847,128.47579],[38.39693,128.4771],[38.39782,128.47869],[38.39576,128.4828],[38.38839,128.4913],[38.38059,128.49726],[38.37284,128.50723],[38.36859,128.51003],[38.3628,128.50628],[38.35816,128.50763],[38.35816,128.50763],[38.35695,128.50832],[38.35646,128.50836],[38.35632,128.50814],[38.35557,128.50835],[38.35401,128.50833],[38.3493,128.50889],[38.34734,128.50926],[38.34665,128.50966],[38.34576,128.51016],[38.3445,128.51098],[38.34343,128.5115],[38.34268,128.5117],[38.34238,128.51195],[38.34181,128.51241],[38.34035,128.51397],[38.33872,128.51555],[38.33768,128.51642],[38.33649,128.51707],[38.33618,128.51724],[38.33594,128.51756],[38.33563,128.51775],[38.33557,128.51832],[38.33496,128.51937],[38.33459,128.52016],[38.33472,128.52072],[38.33447,128.52112],[38.33387,128.52217],[38.3329,128.52383],[38.33254,128.5265],[38.33171,128.52695],[38.3299,128.52714],[38.3277,128.52814],[38.32714,128.52772],[38.32635,128.5269],[38.32233,128.52668],[38.31964,128.52816],[38.31931,128.52836],[38.31915,128.52874],[38.31943,128.52994],[38.31942,128.53011],[38.31908,128.53063],[38.31628,128.53297],[38.315,128.53465],[38.31489,128.53478]],"d2":[[38.31489,128.53478],[38.31388,128.5329],[38.31331,128.53324],[38.31223,128.53319],[38.31186,128.53309],[38.31149,128.53241],[38.31037,128.5325],[38.30817,128.53344],[38.30541,128.53472],[38.30124,128.53677],[38.29983,128.53761],[38.29897,128.53829],[38.29782,128.53915],[38.29877,128.54193],[38.29818,128.54242],[38.29708,128.54294],[38.29617,128.54343],[38.29515,128.54415],[38.29457,128.5443],[38.29402,128.54448],[38.2939,128.54398],[38.29322,128.54352],[38.29216,128.5436],[38.29063,128.54469],[38.28973,128.54493],[38.28884,128.54485],[38.28464,128.54404],[38.28246,128.54371],[38.28135,128.5435],[38.28011,128.54335],[38.27879,128.54342],[38.27825,128.54382],[38.2775,128.5439],[38.27713,128.54393],[38.27673,128.54414],[38.27639,128.54423],[38.27628,128.54417],[38.27561,128.5444],[38.27345,128.54552],[38.26934,128.54757],[38.26734,128.54801],[38.26594,128.54809],[38.26393,128.5481],[38.26247,128.54885],[38.26123,128.54971],[38.2603,128.55063],[38.25971,128.55146],[38.25824,128.55404],[38.25749,128.55528],[38.25662,128.55578],[38.25628,128.55762],[38.25339,128.56262],[38.2518,128.56441],[38.25102,128.5649],[38.25128,128.5667],[38.25137,128.56702],[38.24952,128.56801],[38.24888,128.56855],[38.24719,128.57047],[38.24635,128.57108],[38.24325,128.57286],[38.24053,128.57516],[38.24007,128.57498],[38.23964,128.57447],[38.23937,128.5754],[38.239,128.57547],[38.23787,128.57545],[38.2373,128.57591],[38.23597,128.57566],[38.23523,128.57497],[38.23354,128.57715],[38.23243,128.57859],[38.23125,128.58011],[38.22759,128.58504],[38.22699,128.58578],[38.22554,128.58701],[38.22583,128.5883],[38.22551,128.58847]]};
+  const map = L.map('map',{scrollWheelZoom:false});
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'&copy; OpenStreetMap'}).addTo(map);
+  const a = L.polyline(G.d1,{color:'#2f6fb3',weight:5}).addTo(map);
+  const b = L.polyline(G.d2,{color:'#c4423a',weight:5}).addTo(map);
+  [[38.47833,128.43862,'1','화진포해수욕장 주차장 (출발)'],[38.31511,128.53507,'2','삼포해수욕장 야영장 (1일차 야영지)'],[38.22551,128.58846,'3','장사항 바다숲 공원 (종점, 대략 위치)'],[38.3421,128.50124,'+','왕곡마을 (1일차 선택 · 무료 · +약 1.7km)'],[38.33553,128.53369,'+','송지호 죽도 (1일차 선택 · 유료 · +2km)']].forEach(p=>{
+    L.marker([p[0],p[1]],{icon:L.divIcon({className:'',html:'<div class="mpin">'+p[2]+'</div>',iconSize:[22,22],iconAnchor:[11,11]})}).addTo(map).bindTooltip(p[2]+'. '+p[3]);
+  });
+  L.marker([38.44899,128.45900],{icon:L.divIcon({className:'',html:'<div class="mpin" style="width:auto;padding:0 6px;border-color:#b07d10">밥</div>',iconSize:[26,22],iconAnchor:[13,11]})}).addTo(map).bindTooltip('토박이 (밥집 · 거진읍 거탄진로 116, 대략 위치)');
+  map.fitBounds(a.getBounds().extend(b.getBounds()),{padding:[18,18]});
+})();
+</script>
+</body>
+</html>
