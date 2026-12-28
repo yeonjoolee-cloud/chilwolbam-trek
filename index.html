@@ -190,7 +190,7 @@ button.btn{border:0;border-radius:8px;background:var(--fg);color:#fff;padding:7p
         </div>
         <div>
           <div id="map"></div>
-          <div class="legend"><i style="background:#2f6fb3"></i>1일차<i style="background:#c4423a"></i>2일차 · [+] 선택 코스 · [밥] 토박이 · 선과 위치는 대략</div>
+          <div class="legend"><i style="background:#2f6fb3"></i>1일차<i style="background:#c4423a"></i>2일차 · [+] 선택 코스 · [밥] 토박이 · [M] 사진 미션 · 선은 대략 · <a href="https://naver.me/x4lxrSqq" target="_blank" rel="noopener">장소 모음(네이버 지도)</a></div>
         </div>
       </div>
     </div>
@@ -207,11 +207,11 @@ button.btn{border:0;border-radius:8px;background:var(--fg);color:#fff;padding:7p
       <div class="card" id="team">
         <h2>기획팀</h2>
         <div class="lines">
-          <div><b>이서준</b><span>대장 · 잡일 전체, 외부협조</span></div>
-          <div><b>김동훈</b><span>요리 & 식당, 코스점검</span></div>
-          <div><b>남진호</b><span>외부협조, 현장 리딩</span></div>
-          <div><b>유상엽</b><span>미감 통일, 일정 피드백</span></div>
-          <div><b>이연주</b><span>현장 리딩, 코스점검</span></div>
+          <div><b>이서준 · 칠월밤</b><span>대장 · 잡일 전체, 외부협조</span></div>
+          <div><b>김동훈 · 동그리</b><span>요리 & 식당, 코스점검</span></div>
+          <div><b>남진호 · 디노</b><span>외부협조, 현장 리딩</span></div>
+          <div><b>유상엽 · 콜린</b><span>미감 통일, 일정 피드백</span></div>
+          <div><b>이연주 · 연또</b><span>현장 리딩, 코스점검</span></div>
         </div>
       </div>
     </div>
@@ -230,10 +230,10 @@ button.btn{border:0;border-radius:8px;background:var(--fg);color:#fff;padding:7p
     <div class="card" id="mission">
       <h2>사진 미션 <small>참가자에게 장소는 알려 주지 않고, 같은 자세로 찍어 오기</small></h2>
       <div class="logos photos four">
-        <figure><img src="mission_1.webp" alt="사진 미션 1"><figcaption><b>미션 1</b></figcaption></figure>
-        <figure><img src="mission_2.webp" alt="사진 미션 2"><figcaption><b>미션 2</b></figcaption></figure>
-        <figure><img src="mission_3.webp" alt="사진 미션 3"><figcaption><b>미션 3</b></figcaption></figure>
-        <figure><img src="mission_4.webp" alt="사진 미션 4"><figcaption><b>미션 4</b></figcaption></figure>
+        <figure><img src="mission_3.webp" alt="사진 미션 1"><figcaption><b>미션 1</b></figcaption></figure>
+        <figure><img src="mission_4.webp" alt="사진 미션 2"><figcaption><b>미션 2</b></figcaption></figure>
+        <figure><img src="mission_2.webp" alt="사진 미션 3"><figcaption><b>미션 3</b></figcaption></figure>
+        <figure><img src="mission_1.webp" alt="사진 미션 4"><figcaption><b>미션 4</b></figcaption></figure>
       </div>
     </div>
 
@@ -468,10 +468,13 @@ load();
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'&copy; OpenStreetMap'}).addTo(map);
   const a = L.polyline(G.d1,{color:'#2f6fb3',weight:5}).addTo(map);
   const b = L.polyline(G.d2,{color:'#c4423a',weight:5}).addTo(map);
-  [[38.47833,128.43862,'1','화진포해수욕장 주차장 (출발)'],[38.31511,128.53507,'2','삼포해수욕장 야영장 (1일차 야영지)'],[38.22551,128.58846,'3','장사항 바다숲 공원 (종점, 대략 위치)'],[38.3421,128.50124,'+','왕곡마을 (1일차 선택 · 무료 · +약 1.7km)'],[38.33553,128.53369,'+','송지호 죽도 (1일차 선택 · 유료 · +2km)']].forEach(p=>{
+  [[38.48139,128.43572,'1','화진포해수욕장 주차장 (출발)'],[38.31372,128.53684,'2','삼포해수욕장 야영장 (1일차 야영지)'],[38.22551,128.58846,'3','장사항 바다숲 공원 (종점, 대략 위치)'],[38.341,128.49945,'+','왕곡마을 (1일차 선택 · 무료 · +약 1.7km)'],[38.33569,128.53408,'+','송지호 죽도 (1일차 선택 · 유료 · +2km)']].forEach(p=>{
     L.marker([p[0],p[1]],{icon:L.divIcon({className:'',html:'<div class="mpin">'+p[2]+'</div>',iconSize:[22,22],iconAnchor:[11,11]})}).addTo(map).bindTooltip(p[2]+'. '+p[3]);
   });
-  L.marker([38.44899,128.45900],{icon:L.divIcon({className:'',html:'<div class="mpin" style="width:auto;padding:0 6px;border-color:#b07d10">밥</div>',iconSize:[26,22],iconAnchor:[13,11]})}).addTo(map).bindTooltip('토박이 (밥집 · 거진읍 거탄진로 116, 대략 위치)');
+  L.marker([38.4453,128.45438],{icon:L.divIcon({className:'',html:'<div class="mpin" style="width:auto;padding:0 6px;border-color:#b07d10">밥</div>',iconSize:[26,22],iconAnchor:[13,11]})}).addTo(map).bindTooltip('토박이 (밥집 · 거진읍 거탄진로 116)');
+  [[38.46477,128.44743,'1','응봉'],[38.45954,128.45033,'2','화진포 해맞이교'],[38.40083,128.47271,'3','거진읍 송죽리 96-49'],[38.33601,128.51639,'4','송지호 (죽왕면 오봉리 산171-3)']].forEach(p=>{
+    L.marker([p[0],p[1]],{icon:L.divIcon({className:'',html:'<div class="mpin" style="border-color:#7a4fb0;color:#7a4fb0;font-size:11px">M'+p[2]+'</div>',iconSize:[22,22],iconAnchor:[11,11]})}).addTo(map).bindTooltip('미션 '+p[2]+' · '+p[3]);
+  });
   map.fitBounds(a.getBounds().extend(b.getBounds()),{padding:[18,18]});
 })();
 </script>
